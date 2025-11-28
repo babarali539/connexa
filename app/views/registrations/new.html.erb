@@ -27,6 +27,21 @@
   </div>
 
   <div>
+    <%= form.label :username, "Username", class: "form-label" %>
+    <div class="relative">
+      <span class="absolute left-4 top-1/2 -translate-y-1/2 text-surface-400">@</span>
+      <%= form.text_field :username,
+          required: true,
+          autocomplete: "username",
+          placeholder: "username",
+          minlength: 3,
+          maxlength: 30,
+          class: "form-input pl-8 #{@user.errors[:username].any? ? 'form-input-error' : ''}" %>
+    </div>
+    <p class="mt-1.5 text-xs text-surface-500">3-30 characters, letters, numbers, and underscores only</p>
+  </div>
+
+  <div>
     <%= form.label :password, "Password", class: "form-label" %>
     <%= form.password_field :password,
         required: true,

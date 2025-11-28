@@ -24,11 +24,17 @@ ActiveRecord::Schema[8.1].define(version: 2025_11_27_103427) do
   end
 
   create_table "users", force: :cascade do |t|
+    t.text "bio"
+    t.date "birthday"
     t.datetime "created_at", null: false
+    t.string "display_name"
     t.string "email_address", null: false
+    t.string "location"
     t.string "password_digest", null: false
     t.datetime "updated_at", null: false
+    t.string "username", null: false
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
+    t.index ["username"], name: "index_users_on_username", unique: true
   end
 
   add_foreign_key "sessions", "users"
