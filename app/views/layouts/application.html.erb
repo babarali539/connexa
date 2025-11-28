@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html class="h-full">
   <head>
     <title><%= content_for(:title) || "Connexa" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -18,14 +18,57 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
 
-    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%# Google Fonts - Inter %>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
-    <main class="container mx-auto mt-28 px-5 flex">
-      <%= yield %>
-    </main>
+  <body class="h-full bg-gradient-to-br from-surface-50 via-primary-50/30 to-accent-50/20">
+    <% if content_for?(:auth_page) %>
+      <!-- Authentication Layout -->
+      <div class="auth-container relative overflow-hidden">
+        <!-- Decorative background elements -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+          <div class="absolute -top-40 -right-40 w-80 h-80 bg-primary-400/20 rounded-full blur-3xl"></div>
+          <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-accent-400/20 rounded-full blur-3xl"></div>
+          <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-primary-300/10 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="relative z-10 w-full max-w-md animate-fade-in">
+          <!-- Logo -->
+          <div class="text-center mb-8">
+            <a href="/" class="inline-flex items-center gap-3">
+              <div class="w-12 h-12 bg-gradient-to-br from-primary-600 to-primary-700 rounded-2xl flex items-center justify-center shadow-lg shadow-primary-500/30">
+                <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+              </div>
+              <span class="text-2xl font-bold gradient-text">Connexa</span>
+            </a>
+          </div>
+
+          <!-- Auth Card -->
+          <div class="auth-card">
+            <%= yield %>
+          </div>
+
+          <!-- Footer -->
+          <p class="mt-8 text-center text-sm text-surface-500">
+            &copy; <%= Date.current.year %> Connexa. All rights reserved.
+          </p>
+        </div>
+      </div>
+    <% else %>
+      <!-- Main Application Layout -->
+      <%= render "shared/navbar" if authenticated? %>
+
+      <main class="<%= authenticated? ? '' : 'min-h-screen' %>">
+        <%= yield %>
+      </main>
+    <% end %>
   </body>
 </html>
